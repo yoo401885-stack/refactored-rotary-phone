@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>𝘾𝙔𝙑𝙀𝙓 - ROBLOX MUSIC ID</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Kanit',sans-serif}
+body{background:linear-gradient(135deg,#090314 0%,#1a0826 50%,#05010a 100%);color:#fff;min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:30px 15px}
+.main-container{width:100%;max-width:450px;display:flex;flex-direction:column;gap:18px;align-items:center}
+.site-title{font-size:42px;font-weight:800;letter-spacing:3px;background:linear-gradient(to right,#d8b4fe,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 0 25px rgba(168,85,247,.5);text-align:center;margin-bottom:-5px}
+.site-subtitle{font-size:13px;color:#c084fc;letter-spacing:4px;margin-bottom:10px;text-align:center}
+.search-box{width:100%;display:flex;gap:8px}
+.search-input{flex:1;padding:12px 16px;border-radius:10px;border:1px solid #3b0764;background-color:rgba(23,10,38,.8);color:#fff;font-size:14px;outline:none;backdrop-filter:blur(5px);transition:.3s}
+.search-input:focus{border-color:#a855f7;box-shadow:0 0 12px rgba(168,85,247,.4)}
+.search-btn{padding:12px 20px;border:none;border-radius:10px;background:linear-gradient(45deg,#7e22ce,#a855f7);color:white;font-weight:600;cursor:pointer;transition:.2s;box-shadow:0 4px 12px rgba(126,34,206,.4)}
+.search-btn:hover{opacity:.9;transform:scale(1.02)}
+.category-list{width:100%;display:flex;flex-direction:column;gap:8px}
+.cat-btn{width:100%;padding:12px 18px;border-radius:10px;border:1px solid rgba(168,85,247,.2);background:rgba(23,10,38,.6);color:#e9d5ff;font-size:15px;text-align:left;cursor:pointer;transition:all .2s ease;backdrop-filter:blur(5px);display:flex;justify-content:space-between;align-items:center}
+.cat-btn:hover{background:rgba(126,34,206,.3);border-color:#a855f7;color:#fff;transform:translateX(4px)}
+.music-list-container{width:100%;display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.song-card{background:rgba(30,11,48,.7);border:1px solid #4c1d95;border-radius:10px;padding:12px 15px;display:flex;justify-content:space-between;align-items:center}
+.song-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.song-title{font-size:15px;font-weight:600;color:#f3e8ff}
+.song-id{font-size:13px;color:#c084fc;word-break:break-all}
+.song-actions{display:flex;gap:8px;flex-shrink:0}
+.action-btn{background:#3b0764;border:1px solid #6b21a8;color:#fff;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:12px;transition:.2s}
+.action-btn:hover{background:#a855f7}
+.save-btn{color:#ec4899;background:rgba(236,72,153,.1);border-color:#ec4899}
+.save-btn.saved{background:#ec4899;color:white}
+.discord-btn{margin-top:15px;width:100%;padding:12px;border-radius:12px;border:none;background:linear-gradient(45deg,#5865F2,#4752C4);color:white;font-weight:600;font-size:15px;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px;text-decoration:none;box-shadow:0 4px 15px rgba(88,101,242,.3);transition:.2s}
+.discord-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(88,101,242,.5)}
+.toast{position:fixed;bottom:20px;background:#a855f7;color:white;padding:10px 20px;border-radius:20px;font-size:14px;box-shadow:0 5px 15px rgba(0,0,0,.5);display:none;animation:fadeIn .3s;z-index:999}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="main-container">
+<div style="text-align:center"><h1 class="site-title">𝘾𝙔𝙑𝙀𝙓</h1><div class="site-subtitle">ROBLOX MUSIC ID</div></div>
+<div class="search-box"><input type="text" id="searchInput" class="search-input" placeholder="🔎 ค้นหาเพลงหรือ Music ID..."><button class="search-btn" onclick="searchSong()">ค้นหา</button></div>
+<div class="category-list">
+<button class="cat-btn" onclick="filterCategory('popular')">🔥 เพลงยอดนิยม</button>
+<button class="cat-btn" onclick="filterCategory('thai')">🎵 เพลงไทย</button>
+<button class="cat-btn" onclick="filterCategory('english')">🌎 เพลงอังกฤษ</button>
+<button class="cat-btn" onclick="filterCategory('rare')">💎 ID หายาก</button>
+<button class="cat-btn" onclick="filterCategory('latest')">🆕 เพิ่มล่าสุด</button>
+<button class="cat-btn" style="border-color:#ec4899" onclick="showSaved()">❤️ ID ที่บันทึกไว้</button>
+</div>
+<div class="music-list-container" id="musicList"></div>
+<a href="https://discord.gg" target="_blank" class="discord-btn"><i class="fa-brands fa-discord"></i> Discord Community</a>
+</div>
+<div class="toast" id="toast">คัดลอก ID เรียบร้อยแล้ว!</div>
+<script>
+const songs=[
+{id:"1845423871",name:"Phonk Night Drive",category:"popular"},
+{id:"7028525042",name:"ทรงอย่างแบด (Paper Planes)",category:"thai"},
+{id:"9053828481",name:"ติดฝน (Rain)",category:"thai"},
+{id:"130391164839857",name:"PUN DAY ONE",category:"thai"},
+{id:"140244266511488",name:"1 of 1",category:"thai"},
+{id:"1837038192",name:"Golden Hour - JVKE",category:"english"},
+{id:"139982007364841",name:"nuts",category:"english"},
+{id:"5539201948",name:"Rare Cyber Beat [OG]",category:"rare"},
+{id:"9921029381",name:"Cyvex Remix 2024",category:"latest"}];
+
+let savedIDs=JSON.parse(localStorage.getItem('cyvex_saved'))||[];
+displaySongs(songs);
+
+function displaySongs(songArray){
+const listDiv=document.getElementById('musicList');
+listDiv.innerHTML='';
+if(songArray.length===0){
+listDiv.innerHTML='<div style="text-align:center;color:#a855f7;padding:10px;">ไม่พบเพลงที่ค้นหา</div>';
+return;
+}
+songArray.forEach(song=>{
+const isSaved=savedIDs.includes(song.id);
+const card=document.createElement('div');
+card.className='song-card';
+card.innerHTML=`
+<div class="song-info">
+<div class="song-title">${song.name}</div>
+<div class="song-id">ID: ${song.id}</div>
+</div>
+<div class="song-actions">
+<button class="action-btn" onclick="copyID('${song.id}')"><i class="fa-regular fa-copy"></i> คัดลอก</button>
+<button class="action-btn save-btn ${isSaved?'saved':''}" onclick="toggleSave('${song.id}',this)">
+<i class="${isSaved?'fa-solid':'fa-regular'} fa-heart"></i>
+</button>
+</div>`;
+listDiv.appendChild(card);
+});
+}
+
+function copyID(id){
+const textArea=document.createElement("textarea");
+textArea.value=id;
+textArea.style.position="fixed";
+textArea.style.left="-999999px";
+textArea.style.top="-999999px";
+document.body.appendChild(textArea);
+textArea.focus();
+textArea.select();
+try{
+document.execCommand('copy');
+const toast=document.getElementById('toast');
+toast.style.display='block';
+setTimeout(()=>{toast.style.display='none';},2000);
+}catch(err){
+alert('ไม่สามารถคัดลอกได้อัตโนมัติ ID คือ: '+id);
+}
+document.body.removeChild(textArea);
+}
+
+function toggleSave(id,btn){
+if(savedIDs.includes(id)){
+savedIDs=savedIDs.filter(item=>item!==id);
+btn.classList.remove('saved');
+btn.innerHTML='<i class="fa-regular fa-heart"></i>';
+}else{
+savedIDs.push(id);
+btn.classList.add('saved');
+btn.innerHTML='<i class="fa-solid fa-heart"></i>';
+}
+localStorage.setItem('cyvex_saved',JSON.stringify(savedIDs));
+}
+
+function filterCategory(cat){
+displaySongs(songs.filter(s=>s.category===cat));
+}
+
+function showSaved(){
+displaySongs(songs.filter(s=>savedIDs.includes(s.id)));
+}
+
+function searchSong(){
+const query=document.getElementById('searchInput').value.toLowerCase();
+displaySongs(songs.filter(s=>s.name.toLowerCase().includes(query)||s.id.includes(query)));
+}
+
+document.getElementById('searchInput').addEventListener('keydown',e=>{
+if(e.key==='Enter') searchSong();
+});
+</script>
+</body>
+</html>
